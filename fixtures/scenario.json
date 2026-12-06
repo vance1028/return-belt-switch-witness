@@ -1,0 +1,214 @@
+{
+  "parameters": {
+    "available": [
+      15,
+      38
+    ],
+    "stand": {
+      "one": 1,
+      "fullQuarantine": 14,
+      "detail": 13
+    },
+    "cutoff": 35,
+    "portion": {
+      "knownGood": 12,
+      "suspected": [
+        5,
+        9
+      ],
+      "quarantine": 10,
+      "independent": 8
+    },
+    "route": {
+      "one": "rescue",
+      "two": "secondary"
+    },
+    "speedBands": {
+      "g1": [
+        1,
+        2
+      ]
+    },
+    "review": {
+      "frameSpan": [
+        2,
+        11
+      ],
+      "repeatableOpticalMarks": [
+        2,
+        5,
+        7,
+        11
+      ],
+      "segmentMasses": [
+        [
+          2,
+          5,
+          3
+        ],
+        [
+          5,
+          7,
+          2
+        ],
+        [
+          7,
+          11,
+          4
+        ]
+      ],
+      "pickupIndependent": 8
+    },
+    "prior": {
+      "returned": "s19",
+      "window": [
+        0,
+        2
+      ]
+    }
+  },
+  "devices": [
+    {
+      "id": "old",
+      "mode": "line",
+      "boot": 2,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "new",
+      "mode": "binary",
+      "boot": 3,
+      "history": 7,
+      "receiptDepth": 2
+    },
+    {
+      "id": "sensor",
+      "mode": "udp",
+      "boot": 4,
+      "history": 8,
+      "receiptDepth": 3
+    },
+    {
+      "id": "actuator",
+      "mode": "line",
+      "boot": 5,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "counter",
+      "mode": "binary",
+      "boot": 6,
+      "history": 7,
+      "receiptDepth": 2
+    }
+  ],
+  "events": [
+    [
+      2,
+      "old",
+      "belt",
+      {
+        "epoch": 1,
+        "tick": 4090,
+        "direction": "front"
+      }
+    ],
+    [
+      6,
+      "old",
+      "belt",
+      {
+        "epoch": 1,
+        "tick": 6,
+        "direction": "back"
+      }
+    ],
+    [
+      9,
+      "sensor",
+      "quality",
+      {
+        "segment": "s21",
+        "uncertain": [
+          7,
+          12
+        ]
+      }
+    ],
+    [
+      12,
+      "old",
+      "belt",
+      {
+        "epoch": 1,
+        "tick": 0,
+        "direction": "back"
+      }
+    ],
+    [
+      15,
+      "actuator",
+      "gate",
+      {
+        "target": "secondary",
+        "actual": null
+      }
+    ],
+    [
+      16,
+      "new",
+      "mark",
+      {
+        "spool": "g1",
+        "segment": "s21",
+        "observedTick": 11
+      }
+    ],
+    [
+      18,
+      "new",
+      "mark",
+      {
+        "spool": "g1",
+        "segment": "s21",
+        "observedTick": 2
+      }
+    ],
+    [
+      20,
+      "counter",
+      "delivery",
+      {
+        "hopper": "A",
+        "claim": "cb7",
+        "physical": false
+      }
+    ],
+    [
+      23,
+      "sensor",
+      "quality",
+      {
+        "segment": "s21",
+        "uncertain": [
+          7,
+          11
+        ],
+        "requires": "actual-resample"
+      }
+    ],
+    [
+      24,
+      "counter",
+      "delivery",
+      {
+        "hopper": "B",
+        "claim": "prior-B",
+        "physical": true,
+        "portion": "s19"
+      }
+    ]
+  ]
+}
